@@ -230,6 +230,19 @@ img{display:block;max-width:100%;height:auto}
 .ticket p{font-size:15px;line-height:1.4}
 .tickets .ticket strong{display:block;font:600 18px/1.25 var(--head);color:var(--deep)}
 #price{font:600 18px/1.25 var(--head)}
+.tiers{display:grid;gap:14px;width:100%;max-width:520px}
+.tiers h3{font-size:clamp(26px,7vw,34px);font-weight:700;color:#fff}
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier{display:grid;justify-items:center;align-content:start;gap:4px;padding:14px 6px 12px;border:0;border-radius:16px;background:#0F3A6C;color:#fff;cursor:pointer;text-align:center;
+  box-shadow:inset 0 0 0 2px var(--blue);transition:transform .2s,background .2s,color .2s}
+.tier b{font:700 clamp(28px,8vw,38px)/1 var(--head)}
+.tier span{font:600 16px/1.15 var(--head)}
+.tier small{font-size:13px;line-height:1.3;color:var(--muted)}
+.tier:hover{transform:translateY(-3px)}
+.tier[aria-pressed=true]{background:var(--lime);color:var(--deep);transform:translateY(-4px);box-shadow:0 0 0 5px #A9E24D33}
+.tier[aria-pressed=true] small{color:#2F5A12}
+.tier-say{font:500 17px/1.35 var(--head);color:var(--lime);min-height:1.35em}
+.tier-note{font-size:15px;color:var(--soft)}
 .ticket aside{width:96px;border-left:2px dashed #6E9A2E;display:grid;place-items:center;padding:12px 8px;text-align:center;font:700 38px/1 var(--head)}
 .ticket aside small{display:block;font:500 15px/1.2 var(--head)}
 .note{font-size:16px;padding:12px 16px;border-radius:12px;background:#0F3A6C;color:var(--soft);box-shadow:inset 3px 0 0 var(--lime)}
@@ -341,7 +354,7 @@ img{display:block;max-width:100%;height:auto}
         </div>
         <div class="place">
           <strong>Школа «Империя Знаний»</strong>
-          <span>г. Душанбе, ул. Шотемур, 63 · место от&nbsp;50&nbsp;сомони, продаются в&nbsp;школе</span>
+          <span>г. Душанбе, ул. Шотемур, 63 · место от&nbsp;50&nbsp;сомони, а&nbsp;сколько дать сверху, решаете вы</span>
           <a href="https://yandex.com/maps/?text=%D0%94%D1%83%D1%88%D0%B0%D0%BD%D0%B1%D0%B5%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A8%D0%BE%D1%82%D0%B5%D0%BC%D1%83%D1%80%2C%2063" target="_blank" rel="noopener">Открыть на карте</a>
         </div>
         <div class="row">
@@ -402,6 +415,16 @@ img{display:block;max-width:100%;height:auto}
       <h2 class="rv">Ваше место <em>работает дважды</em></h2>
       <p class="lead rv">Вам&nbsp;— вечер смеха. Сулейману&nbsp;— <strong>все деньги от продажи мест</strong>. Он борется с&nbsp;раком 4&nbsp;стадии, и&nbsp;каждое купленное место&nbsp;— это помощь ему.</p>
       <p class="lead" id="help" hidden></p>
+      <div class="tiers rv">
+        <h3>Цену места назначаете вы</h3>
+        <div class="tier-row" role="group" aria-label="Сколько дать за место">
+          <button class="tier" type="button" data-v="50" aria-pressed="false"><b>50</b><span>Зритель</span><small>место в&nbsp;зале и&nbsp;вечер смеха</small></button>
+          <button class="tier" type="button" data-v="100" aria-pressed="true"><b>100</b><span>Болельщик</span><small>вдвое больше помощи Сулейману</small></button>
+          <button class="tier" type="button" data-v="200+" aria-pressed="false"><b>200+</b><span>Герой вечера</span><small>для тех, кто может больше</small></button>
+        </div>
+        <p class="tier-say" id="tier-say" aria-live="polite"></p>
+        <p class="tier-note">50&nbsp;сомони&nbsp;— это минимум, чтобы занять место. Всё, что сверху, тоже до&nbsp;последнего дирама уйдёт Сулейману. Для кого-то 50&nbsp;сомони&nbsp;— просто вечер в&nbsp;зале, а&nbsp;для него&nbsp;— помощь в&nbsp;борьбе с&nbsp;болезнью.</p>
+      </div>
       <div class="ticket rv">
         <div>
           <b>КВН «Без паники&nbsp;— План&nbsp;Б»</b>
@@ -428,7 +451,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="faq rv">
       <details><summary>Я не учусь в этой школе. Мне можно?</summary><p>Нужно. Домашнее задание у&nbsp;гостей проверять не&nbsp;будем.</p></details>
       <details><summary>Куда пойдут деньги?</summary><p id="faq-help">Все деньги от продажи мест, до&nbsp;последнего дирама, пойдут на&nbsp;помощь Сулейману. Это мальчик, который борется с&nbsp;раком 4&nbsp;стадии.</p></details>
-      <details><summary>Сколько стоит место?</summary><p>От&nbsp;50&nbsp;сомони. Это начальная цена, а&nbsp;дальше как на&nbsp;аукционе: кто сколько захочет. Каждый сомони пойдёт на&nbsp;помощь Сулейману.</p></details>
+      <details><summary>Сколько стоит место?</summary><p>Цену назначаете вы. 50&nbsp;сомони&nbsp;— минимум, чтобы занять место, а&nbsp;всё, что вы дадите сверху, тоже уйдёт на&nbsp;помощь Сулейману. Кто может дать 100 или 200&nbsp;— это вдвое и&nbsp;вчетверо больше помощи.</p></details>
       <details><summary>Места по номерам?</summary><p>Нет. Кто пришёл раньше, тот и&nbsp;выбирает, где сесть. Хотите в&nbsp;первый ряд&nbsp;— приходите пораньше.</p></details>
       <details><summary>Где купить место?</summary><p>В&nbsp;школе «Империя Знаний»: г.&nbsp;Душанбе, ул.&nbsp;Шотемур,&nbsp;63. Если остались вопросы, звоните: +992&nbsp;90&nbsp;440&nbsp;65&nbsp;60.</p></details>
       <details><summary>А если мне не понравится?</summary><p>Без паники: на&nbsp;этот случай у&nbsp;нас есть план Б. Но&nbsp;он вам не&nbsp;понадобится.</p></details>
@@ -464,7 +487,7 @@ img{display:block;max-width:100%;height:auto}
   document.documentElement.classList.add('js');
   const el = id => document.getElementById(id);
   const put = (id, text) => { if (text) { el(id).textContent = text; el(id).hidden = false; } };
-  put('price', ЦЕНА && 'Место ' + ЦЕНА + '. А больше — кто сколько захочет');
+  put('price', ЦЕНА && 'Место ' + ЦЕНА + ' · цену назначаете вы');
   put('help', КОМУ);
   if (КОМУ) el('faq-help').textContent = 'Все деньги от продажи мест пойдут на благотворительность. ' + КОМУ;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -473,7 +496,7 @@ img{display:block;max-width:100%;height:auto}
   document.querySelectorAll('.mq').forEach(m => ['t', 'b', 'l', 'r'].forEach(k => { const i = document.createElement('i'); i.className = 'bl ' + k; m.prepend(i); }));
 
   /* бегущая строка */
-  const words = ['Без паники', 'План Б', '24 декабря', 'Начало в 18:30', 'Смеёмся и помогаем', 'Помогаем Сулейману', 'Место от 50 сомони', 'Садитесь, куда хотите', 'Всего 200 мест', 'Места в школе', 'Команды 7–11 классов'];
+  const words = ['Без паники', 'План Б', '24 декабря', 'Начало в 18:30', 'Смеёмся и помогаем', 'Помогаем Сулейману', 'Цену места назначаете вы', 'От 50 сомони', 'Садитесь, куда хотите', 'Всего 200 мест', 'Места в школе', 'Команды 7–11 классов'];
   const line = words.map(w => `<span>${w}</span>`).join('');
   el('tape').innerHTML = line + line + line + line;
 
@@ -633,6 +656,13 @@ img{display:block;max-width:100%;height:auto}
     el('tally').innerHTML = n === 3 ? '<b>Разминка пройдена.</b> Остальные шутки команды покажут только в зале' : `Открыто <b>${n} из 3</b>`;
     if (n === 3 && !el('tally').dataset.done) { el('tally').dataset.done = 1; const r = el('tally').getBoundingClientRect(); burst(r.left + 80, r.top, 50, 0, 60, 11); }
   }));
+
+  /* цена: выбор суммы и фраза для кассы */
+  const tiers = [...document.querySelectorAll('.tier')];
+  const say = t => { tiers.forEach(x => x.setAttribute('aria-pressed', x === t)); const v = t.dataset.v;
+    el('tier-say').textContent = v === '200+' ? 'В школе скажите: «Место для героя вечера», и назовите свою сумму' : `В школе скажите: «Место за ${v} сомони»`; };
+  tiers.forEach(t => t.addEventListener('click', () => say(t)));
+  say(tiers[1]);
 
   /* календарь */
   el('ics').addEventListener('click', () => {
