@@ -106,9 +106,28 @@ img{display:block;max-width:100%;height:auto}
 @keyframes settle{from{transform:scale(1.14)}}
 @keyframes drop{from{transform:translateY(-140%) scale(1.25);opacity:0}}
 @keyframes rise{from{transform:translateY(22px);opacity:0}}
+.beam{position:absolute;top:30%;left:50%;width:70%;height:60%;margin-left:-35%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(50% 50% at 50% 60%,#fff5,#fff0 70%);animation:beam 7s ease-in-out infinite alternate}
+@keyframes beam{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+.hud{position:relative;display:grid;justify-items:center;gap:14px;margin-top:-56px;padding:44px var(--gut) 30px;background:linear-gradient(#0F3A6C00,#0F3A6C 52px)}
+.hud p{font:500 17px/1.2 var(--head);color:var(--soft)}
+.tiles{display:flex;gap:8px}
+.tiles div{width:clamp(64px,19vw,92px);padding:9px 0 7px;border-radius:12px;background:#0A2A50;text-align:center;box-shadow:inset 0 0 0 1.5px #2A6DB5}
+.tiles b{display:block;font:700 clamp(28px,8.6vw,42px)/1 var(--head);color:var(--lime);font-variant-numeric:tabular-nums}
+.tiles b.flip{animation:flip .35s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes flip{from{transform:translateY(-45%) scaleY(.6);opacity:0}}
+.tiles small{display:block;margin-top:3px;font:500 13px/1.2 var(--head);color:var(--soft)}
+.cue{width:30px;height:30px;fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(7px)}}
+.lift .hud{animation:rise .6s ease-out 1.45s backwards}
+.when{display:flex;align-items:center;gap:18px}
+.when>b{font:700 clamp(92px,26vw,128px)/.8 var(--head);color:var(--lime);letter-spacing:-.02em}
+.when span{display:block;font:600 clamp(22px,6.4vw,30px)/1.2 var(--head)}
+.when small{display:block;margin-top:4px;font:500 clamp(20px,5.6vw,26px)/1.2 var(--head);color:var(--soft)}
+.invite h2 em{font-style:normal;background:linear-gradient(var(--lime),var(--lime)) 0 92%/0 .16em no-repeat;animation:mark .9s ease-out 1.9s forwards}
+@keyframes mark{to{background-size:100% .16em}}
 .invite{padding:44px var(--gut) 52px;display:flex;flex-direction:column;justify-content:center;gap:24px}
 .invite h2{font-size:clamp(30px,min(9.4vw,20px + 2.6vw),52px)}
-.invite h2 em{font-style:normal;color:var(--lime)}
 .invite>p{font-size:18px;max-width:34em;color:var(--soft)}
 dl{display:grid;gap:14px}
 dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding-top:14px;border-top:1px solid #2D5486}
@@ -231,7 +250,14 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
 
 @media(min-width:820px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,calc(100svh*2/3));min-height:100svh}
-  .stage{order:2;height:100svh;min-height:600px;width:100%;aspect-ratio:auto}
+  .stage{grid-column:2;grid-row:1;min-height:max(600px,100svh);width:100%;aspect-ratio:auto}
+  .stage>img{position:absolute;inset:0}
+  .invite{grid-column:1;grid-row:1}
+  .hud{grid-column:2;grid-row:1;align-self:end;z-index:1;margin:0;padding:48px 16px 18px;gap:8px;background:linear-gradient(#0F3A6C00,#0F3A6CE6 55%)}
+  .hud p{font-size:15px}
+  .tiles div{width:74px;padding:7px 0 5px}
+  .tiles b{font-size:32px}
+  .hud .btn,.hud .cue{display:none}
   .invite{padding:48px clamp(32px,6vw,110px)}
   .invite>p{font-size:19px}
   .why ul{grid-template-columns:repeat(3,1fr);gap:40px}
@@ -248,7 +274,7 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
   .sign span{font-size:min(38px,4.6vh)}
   .sign em{font-size:26px}
 }
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.invite h2 em{background-size:100% .16em}}
 </style>
 </head>
 <body>
@@ -275,18 +301,26 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
   <div class="hero">
     <div class="stage">
       <img src="img/stage.webp" width="1024" height="1536" alt="Пластилиновая сцена: микрофон в зелёном шарфе и скомканные листы вокруг">
+      <div class="beam" aria-hidden="true"></div>
       <h1 class="title"><b>КВН</b> <span>«Без паники — План&nbsp;Б»</span> <i>24 декабря · 18:30</i></h1>
+    </div>
+    <div class="hud">
+      <p id="hud-txt">До начала КВН</p>
+      <div class="tiles" id="tiles" role="timer" aria-live="off">
+        <div><b>0</b><small>дней</small></div><div><b>00</b><small>часов</small></div><div><b>00</b><small>минут</small></div><div><b>00</b><small>секунд</small></div>
+      </div>
+      <a class="btn" href="#tickets">Хочу на КВН</a>
+      <svg class="cue" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </div>
     <div class="invite">
       <div class="brand"><img src="img/logo-white.png" width="178" height="200" alt=""><span>Частная школа<br>«Империя Знаний»</span></div>
-      <h2>План Б на вечер четверга: смеяться до слёз и&nbsp;<em>помогать</em></h2>
-      <p>Команды 7–11&nbsp;классов выходят на сцену, чтобы шутить, петь и&nbsp;спорить с&nbsp;жюри. От вас нужно только хорошее настроение. Все деньги от продажи мест пойдут на благотворительность.</p>
+      <h2>Вечер, когда ваш смех <em>помогает</em></h2>
+      <p>Команды 7–11&nbsp;классов выходят на сцену: шутят, поют и&nbsp;спорят с&nbsp;жюри. Вы смеётесь и&nbsp;болеете за&nbsp;своих, а&nbsp;все деньги от&nbsp;продажи мест уходят на&nbsp;благотворительность.</p>
+      <div class="when"><b>24</b><div><span>декабря, четверг</span><small id="time" hidden></small></div></div>
       <dl>
-        <div><dt>Когда</dt><dd>24 декабря, четверг<small id="time" hidden></small></dd></div>
         <div><dt>Где</dt><dd>Школа «Империя Знаний»<small>г. Душанбе, ул. Шотемур, 63</small></dd></div>
         <div><dt>Вход</dt><dd>Платный<small>Места продаются в школе, всего их 200</small></dd></div>
       </dl>
-      <div class="count" id="count"></div>
       <div class="row">
         <a class="btn" href="#tickets">Хочу на КВН</a>
         <button class="btn line" id="ics" type="button">Добавить в календарь</button>
@@ -421,7 +455,7 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
 
   const el = id => document.getElementById(id);
   const put = (id, text) => { if (text) { el(id).textContent = text; el(id).hidden = false; } };
-  put('time', ВРЕМЯ && 'Начало в ' + ВРЕМЯ);
+  put('time', ВРЕМЯ && 'начало в ' + ВРЕМЯ);
   put('price', ЦЕНА && 'Цена места: ' + ЦЕНА);
   put('help', КОМУ);
   if (КОМУ) el('faq-help').textContent = 'Все деньги от продажи мест пойдут на благотворительность. ' + КОМУ;
@@ -455,11 +489,20 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
       html = 'До начала ' + (d ? `<b>${d}</b> ${plural(d, 'день', 'дня', 'дней')} ` : '') + `<b>${h}</b> ч <b>${String(m % 60).padStart(2, '0')}</b> мин`;
     } else if (days === 0) html = '<b>Игра уже идёт!</b> Без паники, ещё успеваете';
     else html = `До игры <b>${days}</b> ${plural(days, 'день', 'дня', 'дней')}`;
-    el('count').innerHTML = html; el('count2').innerHTML = html;
-    el('bar-txt').textContent = fanLabel() || (days > 1 ? `До КВН ${days} ${plural(days, 'день', 'дня', 'дней')}` : days === 1 ? 'КВН уже завтра, 18:30' : days === 0 ? 'КВН сегодня в 18:30' : 'КВН · 24 декабря, 18:30');
-    if (days < 0) { el('bar').remove(); document.querySelector('.end h2').textContent = 'Без паники, будет и следующая игра'; el('count2').remove(); }
+    if (el('count2')) el('count2').innerHTML = html;
+    const left = start && start > now ? start - now : 0, sec = Math.floor(left / 1000);
+    const parts = [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60];
+    const names = [['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
+    el('tiles').querySelectorAll('div').forEach((d, i) => {
+      const b = d.firstChild, v = i ? String(parts[i]).padStart(2, '0') : String(parts[i]);
+      if (b.textContent !== v) { b.textContent = v; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); }
+      d.lastChild.textContent = plural(parts[i], ...names[i]);
+    });
+    if (!left) { el('tiles').hidden = true; el('hud-txt').textContent = days < 0 ? 'Игра прошла. Спасибо, что были с нами' : 'Занавес уже открыт!'; }
+    if (el('bar-txt')) el('bar-txt').textContent = fanLabel() || (days > 1 ? `До КВН ${days} ${plural(days, 'день', 'дня', 'дней')}` : days === 1 ? 'КВН уже завтра, 18:30' : days === 0 ? 'КВН сегодня в 18:30' : 'КВН · 24 декабря, 18:30');
+    if (days < 0 && el('bar')) { el('bar').remove(); document.querySelector('.end h2').textContent = 'Без паники, будет и следующая игра'; if (el('count2')) el('count2').remove(); }
   };
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 
   /* конфетти */
   const fx = el('fx'), ctx = fx.getContext('2d');
@@ -541,7 +584,7 @@ dd small{display:block;font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sof
     for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
     bar.classList.toggle('on', !document.body.classList.contains('locked') && seen.size === 0);
   }, { threshold: .05 });
-  [document.querySelector('.hero .row'), el('tickets'), document.querySelector('.end')].forEach(n => io.observe(n));
+  [document.querySelector('.hero .row'), document.querySelector('.hud'), el('tickets'), document.querySelector('.end')].forEach(n => io.observe(n));
   el('open').addEventListener('click', () => setTimeout(() => bar.classList.toggle('on', seen.size === 0), 100));
 
   /* календарь */
